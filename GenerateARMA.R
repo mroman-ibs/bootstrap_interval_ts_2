@@ -1,4 +1,4 @@
-# generate ARMA for intervals
+# generate ARMA for intervals (own)
 
 GenerateARMA <- function(n,arParameters,
                          maParameters,
@@ -73,3 +73,44 @@ GenerateARMA <- function(n,arParameters,
   
   
 }
+
+
+# function based on the inner function
+
+GenerateARMA2 <- function(n,model,
+                         intervalPD, parIntervalPD,...)
+{
+ 
+  # prepare outputs
+  
+  # calculate originals
+  
+  originals <- rep(NA,times=n)
+  
+  originals <- arima.sim(model=model,n=n,...)
+  
+  # now interval time series
+  
+  intervals <- matrix(data = NA,nrow = n, ncol = 3)
+  
+  colnames(intervals) <- c("t","left","right")
+  
+  intervals[,"t"] <- seq(1,n)
+  
+  # generate imprecissions
+  
+  leftIncr <- do.call(intervalPD,append(n,parIntervalPD))
+  
+  rightIncr <- do.call(intervalPD,append(n,parIntervalPD))
+  
+  intervals[,"left"] <- originals - leftIncr
+  
+  intervals[,"right"] <- originals + rightIncr
+  
+  return(list(randProcess=NA,
+              originals=originals,
+              intervals=intervals))
+  
+  
+}
+

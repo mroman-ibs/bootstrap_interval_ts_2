@@ -9,3 +9,10 @@ results_test_MA1
 
 
 PlotResults(results_test_MA1,resultName = "results_test_MA1",pdfSave = FALSE)
+
+set.seed(123456)
+
+test_ARMA1 <- GenerateARMA2(n=100,list(ar = c(0.8897, -0.4858), ma = c(-0.2279, 0.2488)),
+                            intervalPD=runif, parIntervalPD=list(min=0,max=1),sd=0.5)
+
+test_ARMA1
