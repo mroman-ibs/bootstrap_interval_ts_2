@@ -1,3 +1,12 @@
+# color palette
+
+colPal <- c("red","green4","blue","orange")
+
+# method names
+
+bootNames <- c("NBB","MBB","STB","IMEB")
+
+
 # functions to calculate mids and spreads
 
 Mid <- function(value)

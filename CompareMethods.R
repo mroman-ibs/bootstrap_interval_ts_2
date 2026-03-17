@@ -1,6 +1,6 @@
 # main function to compare all bootstrap methods
 
-CompareMethods <- function(inputSample,iterations=100,blockLength=5,geomProb = 1/6,...)
+CompareMethods <- function(inputSample,iterations=100,blockLength=5,geomProb = 1/(blockLength+1),...)
 {
   # calculate "real" values of the statistics
   

@@ -23,6 +23,8 @@ weatherData <- weatherData %>%
 
 head(weatherData,10)
 
+tail(weatherData,10)
+
 hist(weatherData$temperature)
 
 plot(weatherData$temperature)
@@ -39,31 +41,41 @@ weatherMaxTemp <- aggregate(weatherData$temperature,by=list(weatherData$date),FU
 
 nrow(weatherMaxTemp)
 
-weatherTemp1 <- cbind(weatherMinTemp,weatherMaxTemp[,2])
+weatherTemp1 <- cbind(1:nrow(weatherMaxTemp),weatherMinTemp[,2],weatherMaxTemp[,2])
 
 head(weatherTemp1)
 
 colnames(weatherTemp1) <- c("t","left","right")
 
-weatherTemp1 <- as.data.frame(weatherTemp1)
+weatherTemp1 <- as.matrix(weatherTemp1)
 
 head(weatherTemp1)
 
 anyNA(weatherTemp1)
 
+nrow(weatherTemp1)
+
 # prepare humidity values 
 
 weatherMinH <- aggregate(weatherData$humidity,by=list(weatherData$date),FUN=min)
 
+nrow(weatherMinH)
+
+head(weatherMinH)
+
 weatherMaxH <- aggregate(weatherData$humidity,by=list(weatherData$date),FUN=max)
 
-weatherHumidity1 <- cbind(weatherMinH,weatherMaxH[,2])
+nrow(weatherMaxH)
+
+head(weatherMaxH)
+
+weatherHumidity1 <- cbind(1:nrow(weatherMaxH),weatherMinH[,2],weatherMaxH[,2])
 
 head(weatherHumidity1,10)
 
 colnames(weatherHumidity1) <- c("t","left","right")
 
-weatherHumidity1 <- as.data.frame(weatherHumidity1)
+weatherHumidity1 <- as.matrix(weatherHumidity1)
 
 head(weatherHumidity1)
 
@@ -91,8 +103,53 @@ head(elecDemMin)
 
 elecDemMax <-  aggregate(value ~ date, taylor_30_min_df_df, max)
 
-elecDem1 <- cbind(elecDemMin,elecDemMax[,2])
+elecDem1 <- cbind(1:nrow(elecDemMin),elecDemMin[,2],elecDemMax[,2])
 
 head(elecDem1,10)
 
 colnames(elecDem1) <- c("t","left","right")
+
+nrow(elecDem1)
+
+citation("timeSeriesDataSets")
+
+
+# currency data
+
+data2010 <- read.csv("2010_data.csv",header=TRUE)
+
+head(data2010,20)
+
+# Euro, 2010
+
+filteredRows <- which(data2010$Ticker=="EUR=X")
+
+filteredRows
+
+data2010Euro <- data2010[filteredRows,c("Low","High")]
+
+head(data2010Euro)
+
+nrow(data2010Euro)
+
+261^(1/3)
+
+6*43
+
+data2010EuroFix <- cbind(c(1:nrow(data2010Euro)),data2010Euro)
+
+head(data2010EuroFix)
+
+colnames(data2010EuroFix) <- c("t","left","right")
+
+head(data2010EuroFix)
+
+data2010EuroFix <- as.matrix(data2010EuroFix)
+
+head(data2010EuroFix)
+
+rownames(data2010EuroFix) <- 1:nrow(data2010EuroFix)
+
+head(data2010EuroFix)
+
+nrow(data2010EuroFix)

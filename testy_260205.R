@@ -16,3 +16,9 @@ test_ARMA1 <- GenerateARMA2(n=100,list(ar = c(0.8897, -0.4858), ma = c(-0.2279, 
                             intervalPD=runif, parIntervalPD=list(min=0,max=1),sd=0.5)
 
 test_ARMA1
+
+head(test_ARMA1)
+
+is.matrix(test_ARMA1$intervals)
+
+(0.03774045-0.05019276)/0.03774045

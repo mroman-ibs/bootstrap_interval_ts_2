@@ -87,7 +87,7 @@ GenerateARMA2 <- function(n,model,
   
   originals <- rep(NA,times=n)
   
-  originals <- arima.sim(model=model,n=n,...)
+  originals <- as.vector(arima.sim(model=model,n=n,...))
   
   # now interval time series
   

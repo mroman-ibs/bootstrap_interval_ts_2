@@ -1,11 +1,3 @@
-# color palette
-
-colPal <- c("red","green4","blue","orange")
-
-# method names
-
-bootNames <- c("NBB","MBB","STB","MEB")
-
 # function to plot results
 
 PlotResults <- function(result,resultName,pdfSave=FALSE,figVer="v1",
