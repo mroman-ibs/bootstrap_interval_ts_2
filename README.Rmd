@@ -1,0 +1,20 @@
+---
+output: github_document
+
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# Bootstrap procedures for interval data
+
+
+In this package there are scripts for simulations necessary during numerical analysis of bootstrap procedures for interval-valued time series.
