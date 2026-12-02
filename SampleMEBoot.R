@@ -8,9 +8,9 @@ SampleMEBoot <- function(inputSample,...)
   
   # calculate bootstraps
   
-  midBoot <- meboot(x=midSpreadValue[,"mid"],reps=1,force.clt=FALSE,...)$ensemble[,1]
+  midBoot <- meboot(x=midSpreadValue[,"mid"],reps=1,force.clt=FALSE)$ensemble[,1]
   
-  spreadBoot <- meboot(x=midSpreadValue[,"spread"],reps=1,force.clt=FALSE,...)$ensemble[,1]
+  spreadBoot <- meboot(x=midSpreadValue[,"spread"],reps=1,force.clt=FALSE)$ensemble[,1]
   
   wholeBoot <- cbind(midBoot,spreadBoot)
   

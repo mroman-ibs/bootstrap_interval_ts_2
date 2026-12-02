@@ -32,38 +32,43 @@ CalculateCP <- function(interval1,interval2,weight=0.1)
     
   } 
   
-  if((interval1["left"] <= interval2["left"]) & (interval1["right"] <= interval2["right"])) {
-    
-    output <- unname((interval1["right"]-interval2["left"])/wid1-penalty)
-    
-    return(output)
-    
-  } 
+  # if((interval1["left"] <= interval2["left"]) & (interval1["right"] <= interval2["right"])) {
+  #   
+  #   output <- unname((interval1["right"]-interval2["left"])/wid1-penalty)
+  #   
+  #   return(output)
+  #   
+  # } 
+  # 
+  # 
+  # if((interval1["left"] >= interval2["left"]) & (interval1["right"] >= interval2["right"])) {
+  #   
+  #   output <- unname((interval2["right"]-interval1["left"])/wid1-penalty)
+  #   
+  #   return(output)
+  #   
+  # } 
+  # 
+  # 
+  # if((interval1["left"] < interval2["left"]) & (interval1["right"] > interval2["right"])) {
+  #   
+  #   output <- unname((interval2["right"]-interval2["left"])/wid1-penalty)
+  #   
+  #   return(output)
+  #   
+  # } 
+  # 
+  # 
+  # if((interval1["left"] > interval2["left"]) & (interval1["right"] < interval2["right"])) {
+  #   
+  #   output <- unname((interval1["right"]-interval1["left"])/wid1-penalty)
+  #   
+  #   return(output)
+  #   
+  # } 
   
+  output <- unname((min(interval1["right"],interval2["right"])-max(interval1["left"],interval2["left"]))/wid1-penalty)
   
-  if((interval1["left"] >= interval2["left"]) & (interval1["right"] >= interval2["right"])) {
-    
-    output <- unname((interval2["right"]-interval1["left"])/wid1-penalty)
-    
-    return(output)
-    
-  } 
+  return(output)
   
-  
-  if((interval1["left"] < interval2["left"]) & (interval1["right"] > interval2["right"])) {
-    
-    output <- unname((interval2["right"]-interval2["left"])/wid1-penalty)
-    
-    return(output)
-    
-  } 
-  
-  
-  if((interval1["left"] > interval2["left"]) & (interval1["right"] < interval2["right"])) {
-    
-    output <- unname((interval1["right"]-interval1["left"])/wid1-penalty)
-    
-    return(output)
-    
-  } 
 }

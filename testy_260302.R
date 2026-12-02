@@ -20,11 +20,13 @@ var(Z1[,1])
 
 cov(Z1[,1],Z1[,2])
 
+2+2
+
 int1 <- c(0,4)
 
 names(int1) <- c("left","right")
 
-int2 <- c(-2,5)
+int2 <- c(2,8)
 
 names(int2) <- c("left","right")
 
