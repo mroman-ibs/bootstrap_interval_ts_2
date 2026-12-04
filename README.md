@@ -1,4 +1,6 @@
 
+[![DOI](https://zenodo.org/badge/github/1480249446.svg)](https://doi.org/10.5281/zenodo.24818038)
+
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
 # Bootstrap procedures for interval data
